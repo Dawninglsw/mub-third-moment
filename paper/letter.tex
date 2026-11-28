@@ -1,0 +1,280 @@
+% Compile twice with pdflatex and REVTeX 4.2.
+\documentclass[aps,prl,reprint,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+
+\title{The third moment distinguishes two mutually unbiased measurement triples}
+\date{November 28, 2026}
+\begin{abstract}
+Two inequivalent triples of mutually unbiased bases in dimension five give
+different histograms for the sum of their Shannon entropies on Haar-random
+pure states. We show that the first statistical moment to distinguish the
+triples is the third. Their means and variances coincide, while their third
+central moments differ by an explicit positive integral, approximately
+$0.02428015$ in cubic bits. Its sign follows from the two discrete
+distributions of the real part of a three-vector Bargmann invariant.
+The same ordering holds for Tsallis entropies of orders $0<\alpha\le2$,
+including a separate polynomial calculation at order two. A nonzero
+exponential-moment difference also distinguishes the distributions of
+the corresponding sums of R\'enyi entropies.
+\end{abstract}
+\maketitle
+
+Serino \emph{et al.} compared two triples of mutually unbiased bases in a
+five-dimensional system. Their simulations of Haar-random pure states
+resolved different lower tails for the sum of three measurement entropies,
+and they measured the entropies of states close to the predicted
+minimizers~\cite{serino}. Random access codes also distinguish operationally
+inequivalent triples in dimension five~\cite{miao}, and finite-operator
+methods classify subsets of canonical bases~\cite{song}. Each pair of
+bases in either triple has exactly the same transition probabilities.
+Where does the distinction first enter the moments of the entropy
+histogram? We determine the lowest such moment and compute its signed
+difference.
+
+\emph{Measurement and result.}
+Write $Z$ for the computational basis and $\omega=e^{2\pi i/5}$.
+For $k,m,x\in\mathbb F_5$, let
+\begin{equation}
+ \langle x|b_{k,m}\rangle=5^{-1/2}\omega^{kx^2+mx},
+ \qquad B_k=(b_{k,m})_{m\in\mathbb F_5}.
+ \label{eq:bases}
+\end{equation}
+In particular $B_0$ is the Fourier basis. The two triples
+$T_k=(Z,B_0,B_k)$, $k=1,2$, represent the two equivalence classes of MUB
+triples in dimension five~\cite{classification}. They are $ABC$ and $ABE$,
+respectively, in Appendix~A of Ref.~\cite{serino}, with $ABE$ in the
+same class as $DEF$ in Fig.~2 there. The same Haar-random unit vector
+$\psi\in\mathbb C^5$ supplies the Born probabilities
+$p_{b}=|\langle b|\psi\rangle|^2$ in every basis. Define
+\begin{equation}
+ H_B=-\sum_{b\in B}p_b\log p_b,\qquad
+ S_k=H_Z+H_{B_0}+H_{B_k}.
+ \label{eq:sum}
+\end{equation}
+Logarithms are natural and $0\log0=0$. The randomness in $S_k$ is solely
+that of the input state.
+
+The two sums have a common mean $\mu=77/20$ nats and a common variance.
+Their third central moments satisfy
+\begin{equation}
+ \delta_3=\E(S_1-\mu)^3-\E(S_2-\mu)^3>0.
+ \label{eq:main}
+\end{equation}
+In particular, their skewnesses are ordered in the same way. To give the
+size of the effect, set $c_\pm=(\sqrt5\pm1)/4$ and, for $(x,y,z)$ in the
+unit cube, write
+\begin{equation}
+ D=1-\tfrac15(xy+yz+zx),\qquad l=\tfrac{2xyz}{5\sqrt5}.
+ \label{eq:cube}
+\end{equation}
+An exact expression for the gap is
+\begin{align}
+ \delta_3={8\over175}\int_{[0,1]^3}
+ &{(1-x)(1-y)(1-z)\over (D^2-l^2)(D+c_-l)(D+c_+l)}
+ \nonumber\\[-2pt]
+ &{}\times\left(\tfrac{\sqrt5}{2}D+\tfrac54l\right)
+ \,\dd x\,\dd y\,\dd z .
+ \label{eq:integral}
+\end{align}
+The integrand is smooth on the closed cube. Tensor Gauss--Legendre
+quadrature gives $\delta_3\simeq0.00808588886$ in cubic nats, or
+$\delta_3/(\log2)^3\simeq0.0242801511$ in cubic bits.
+An independent series with directed rounding confirms the first
+sixteen significant digits~\cite{supplement}.
+These values refer to the \emph{sum} of the three entropies. For their
+average the gap is smaller by a factor of $27$.
+
+\emph{What the pair laws fix.}
+All pairs drawn from either triple have the same joint entropy law, up
+to exchange of the two basis labels. To see this directly, the
+transition matrix between $Z$ and $B_k$ is a Fourier matrix times row
+phases. Between $B_0$ and $B_k$, completing the square gives entries
+$5^{-1/2}\chi(k)\omega^{-(m-j)^2/(4k)}$, where $\chi(1)=1$,
+$\chi(2)=-1$. The quadratic factors are row and column phases, and the
+bilinear factor $\omega^{jm/(2k)}$ is Fourier up to relabeling. Thus a
+unitary, phases, and permutations take any of these ordered pairs to
+$(Z,B_0)$. Exchanging this latter pair also preserves its entropy law
+since the Fourier transform squared permutes computational vectors.
+Haar invariance proves the assertion.
+
+In one basis a single outcome probability has density $4(1-p)^3$,
+so $\E H_B=-20\int_0^1 p\log p\,(1-p)^3\,\dd p=77/60$.
+The common pair laws give equal second moments of $S_k$. The common
+variance is positive since a vector in $Z$ gives $S_k=2\log5$, whereas
+a vector in a fourth canonical basis gives $3\log5$; both have
+neighborhoods of positive Haar measure. Write $\Delta$ for expectation
+in $T_1$ minus expectation in $T_2$, and use $A,B,C$ as slots within
+either triple. Expanding the cube and canceling every term involving at
+most two bases gives
+\begin{equation}
+ \delta_3=\E S_1^3-\E S_2^3=6\Delta(H_AH_BH_C).
+ \label{eq:mixed}
+\end{equation}
+
+\emph{From entropy to three intensities.}
+Let $g$ have five independent standard circular complex Gaussian entries,
+each with $\E |g_j|^2=1$. Its direction is Haar distributed and independent
+of $R=\|g\|^2$, which is gamma distributed with shape five and scale
+one~\cite{induced}. Put $X_b=|\langle b|g\rangle|^2=Rp_b$.
+For $f(x)=x\log x-x+1$,
+\begin{equation}
+ Q_B=\sum_{b\in B}f(X_b)=R\log R-R+5-RH_B .
+\end{equation}
+The common radial term multiplies expressions involving at most two
+entropies. Their differences cancel, giving
+\begin{equation}
+ \delta_3=-{6\over\E R^3}\Delta(Q_AQ_BQ_C),\qquad
+ \E R^3=5\cdot6\cdot7=210.
+ \label{eq:radius}
+\end{equation}
+
+For $t>0$ write
+$h_t(s)=e^{-ts}-e^{-t}+(s-1)t e^{-t}$, which is nonnegative by convexity.
+The identity
+\begin{equation}
+ f(s)=\int_0^\infty h_t(s)\,{\dd t\over t^2}
+ \label{eq:tangent}
+\end{equation}
+follows by differentiating twice at $s>0$ and matching the value and
+derivative at $s=1$. Let $A_B(t)=\sum_{b\in B}e^{-tX_b}$. Then
+$\sum_{b\in B}h_t(X_b)=A_B(t)+[-5+(R-5)t]e^{-t}$.
+In a product over the three bases, every term containing a bracket has
+the same expectation for the two triples: conditional on $R$, it
+depends on at most two bases, whose measurement vectors are related by
+the pair unitaries above.
+
+For rigor, apply this cancellation first on $[1/n,n]^3$.
+The truncated sums from Eq.~\eqref{eq:tangent} increase to $Q_B$.
+The products converge in expectation, since each $X_b$ is unit
+exponential and $f(X_b)$ has finite third moment. Thus
+$\Delta(Q_AQ_BQ_C)$ is the limit of the integrals of
+\begin{equation}
+ \Delta\{A_A(t)A_B(u)A_C(v)\}
+ {\,\dd t\,\dd u\,\dd v\over (tuv)^2}.
+ \label{eq:transform}
+\end{equation}
+
+\emph{How the third basis enters.}
+For a choice of vectors $(a,b,c)$ from the three bases define the
+cyclic overlap $T=\langle a|b\rangle\langle b|c\rangle
+\langle c|a\rangle$. These phase-invariant products encode three-basis
+geometry~\cite{cube}. Let $G$ be their three-by-three Gram matrix. A
+Gaussian integral gives
+\begin{equation}
+ \E e^{-tX_a-uX_b-vX_c}
+ =[\det(I+G\,\mathrm{diag}(t,u,v))]^{-1}.
+ \label{eq:gram}
+\end{equation}
+Every pair has squared overlap $q=1/5$. Set
+\begin{align}
+ P&=1+t+u+v+(1-q)(tu+uv+vt)+(1-3q)tuv,\nonumber\\
+ L&=2 q^{3/2}tuv,\quad a_0=P/L,\quad r=\Re T/q^{3/2}.
+\end{align}
+The determinant in Eq.~\eqref{eq:gram} is $L(a_0+r)$, with
+$a_0>\sqrt5$. For the choices $(|i\rangle,b_{0,j},b_{k,m})$,
+Eq.~\eqref{eq:bases} gives, in arithmetic modulo five,
+\begin{equation}
+ T=\chi(k)5^{-3/2}\omega^{-(m-j+2ki)^2/(4k)}.
+ \label{eq:phase}
+\end{equation}
+Here the quadratic Gauss sums are
+$\sum_x\omega^{kx^2}=\chi(k)\sqrt5$, as follows from the five squares
+$0,1,4,4,1$. Of the $125$ choices, $25$ have $m-j+2ki=0$. In $T_1$,
+$r$ takes the values $1,c_-$ with multiplicities $25,100$; in $T_2$
+it takes $-1,c_+$ with the same multiplicities. Summing the reciprocals
+of the determinants therefore gives
+\begin{align}
+ &-\Delta\{A_A(t)A_B(u)A_C(v)\}\nonumber\\
+ &\hspace{4pt}={50\over L}
+ \left[{1\over a_0^2-1}-
+       {1\over(a_0+c_-)(a_0+c_+)}\right]>0 .
+ \label{eq:positive}
+\end{align}
+Both $c_\pm$ are positive, which gives the sign throughout the
+positive octant. Equations~\eqref{eq:radius} and \eqref{eq:transform}
+now give strict positivity by monotone convergence. Substituting
+$x=t/(1+t)$ and cyclically for $y,z$ gives Eq.~\eqref{eq:integral}:
+$L/\big[(1+t)(1+u)(1+v)\big]=l$ and $a_0=D/l$.
+For example, $D\ge2/5>l$ and $D+c_+l\le1$ on the cube since
+$xy+yz+zx\ge3xyz$. These bounds also give the quadrature-free estimate
+$\delta_3\ge\sqrt5/350$ in cubic nats.
+
+\emph{Other entropy orders.}
+For $0<\alpha<2$, $\alpha\ne1$, the Tsallis entropy is
+$H_B^{(\alpha)}=(1-\sum_{b\in B}p_b^\alpha)/(\alpha-1)$.
+Replace $f$ in Eq.~\eqref{eq:tangent} by
+$f_\alpha(s)=[s^\alpha-1-\alpha(s-1)]/(\alpha-1)$.
+The same $h_t$ now has positive weight
+$\alpha t^{-1-\alpha}/\Gamma(2-\alpha)$: two derivatives give
+$f_\alpha''(s)=\alpha s^{\alpha-2}$. Summing over a basis gives a
+radial term minus $R^\alpha H_B^{(\alpha)}$. The proof above goes
+through with $\E R^{3\alpha}$ in Eq.~\eqref{eq:radius}, showing that the
+lowest distinguishing moment remains the third, with the same strict
+sign. Denote this third central moment difference by $\delta_{3,\alpha}$.
+At the endpoint $\alpha=2$, a separate polynomial calculation gives
+$\delta_{3,2}=2/(1575\sqrt5)>0$~\cite{supplement}.
+
+For the R\'enyi entropy $\mathcal R_\alpha(B)$ of order $\alpha\ne1$, set
+$M_B=\sum_b p_b^\alpha=\exp[(1-\alpha)\mathcal R_\alpha(B)]
+=1+(1-\alpha)H_B^{(\alpha)}$. In $M_A M_B M_C$, every term involving at
+most two bases cancels under $\Delta$. By the same expansion as in
+Eq.~\eqref{eq:mixed},
+\begin{equation}
+ \Delta\exp\!\left[(1-\alpha)\sum_{B\in T_k}\mathcal R_\alpha(B)\right]
+ ={(1-\alpha)^3\over6}\,\delta_{3,\alpha}.
+ \label{eq:renyi}
+\end{equation}
+Here $\Delta$ includes the Haar expectations. The exponential moments
+thus distinguish the two R\'enyi-sum laws for $0<\alpha\le2$,
+$\alpha\ne1$, including both orders $1/2$ and $2$ mentioned in
+note~[14] of Ref.~\cite{serino}. At order two the exponential equals
+the conditional probability of observing a repeat in each of three
+pairs of measurements on six copies of one input~\cite{supplement}.
+For R\'enyi entropies the lowest distinguishing ordinary moment and the
+minima over individual states remain separate questions.
+
+\emph{AI disclosure.} OpenAI Codex developed the derivation, drafted
+the manuscript, and performed the numerical checks.
+
+\begin{thebibliography}{9}
+\bibitem{serino}
+L.~Serino, G.~Chesi, B.~Brecht, L.~Maccone, C.~Macchiavello, and
+C.~Silberhorn, Complementarity-based complementarity: The choice
+of mutually unbiased observables shapes quantum uncertainty relations,
+\href{https://doi.org/10.1103/v24q-sl6n}{Phys. Rev. Research
+\textbf{7}, 033152 (2025)}, Fig.~2 and Appendix~A.
+\bibitem{miao}
+R.-H.~Miao, Z.-D.~Liu, Y.-N.~Sun, C.-X.~Ning, C.-F.~Li, and G.-C.~Guo,
+High-dimensional multi-input quantum random access codes and mutually
+unbiased bases, \href{https://doi.org/10.1103/PhysRevA.106.042418}
+{Phys. Rev. A \textbf{106}, 042418 (2022)}.
+\bibitem{song}
+J.~Song, Z.-P.~Xu, and C.~Ren, Efficient identification of the
+inequivalence of mutually unbiased bases via finite operators,
+\href{https://doi.org/10.1007/s11433-026-2956-8}
+{Sci. China Phys. Mech. Astron. \textbf{69}, 270311 (2026)}.
+\bibitem{classification}
+S.~Brierley, S.~Weigert, and I.~Bengtsson, All mutually unbiased bases
+in dimensions two to five,
+\href{https://doi.org/10.26421/QIC10.9-10-6}{Quantum Inf. Comput.
+\textbf{10}, 803 (2010)}.
+\bibitem{induced}
+K.~{\.Z}yczkowski and H.-J.~Sommers, Induced measures in the space of
+mixed quantum states, \href{https://doi.org/10.1088/0305-4470/34/35/335}
+{J. Phys. A \textbf{34}, 7111 (2001)}.
+\bibitem{cube}
+M.~Matolcsi, \'{A}.~K.~Matszangosz, D.~Varga, and M.~Weiner, Triplets
+of mutually unbiased bases,
+\href{https://doi.org/10.1007/s10801-026-01506-x}{J. Algebr. Comb.
+\textbf{63}, 26 (2026)}.
+\bibitem{supplement}
+See the accompanying \href{supplement.pdf}{Supplemental Material}
+for a polynomial test using repeated measurements and an independent
+check of the Shannon integral.
+\end{thebibliography}
+\end{document}

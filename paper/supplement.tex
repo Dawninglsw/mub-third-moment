@@ -1,0 +1,331 @@
+\documentclass[aps,prl,onecolumn,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\title{Supplemental Material for\\
+The third moment distinguishes two mutually unbiased measurement triples}
+\date{November 28, 2026}
+\maketitle
+
+\section{An observable for the order-two R\'enyi entropy}\label{sec:event}
+For one Haar-distributed unit vector $\psi\in\mathbb C^d$, let
+$p_{bj}=|\langle e_{bj}|\psi\rangle|^2$ and
+$C_b=\sum_{j=0}^{d-1}p_{bj}^2$ in basis $b$. For a triple $T$ define
+\[
+ Q_T=\prod_{b\in T} C_b
+     =2^{-\sum_{b\in T} H_2(b)},\qquad H_2(b)=-\log_2 C_b.
+\]
+To measure $\E Q_T$, prepare six copies of the \emph{same} state,
+measure one pair in each basis, and record a success when the two
+outcomes agree in each of the three pairs. Conditional on $\psi$ the
+three collision events are independent, with joint probability $Q_T$.
+Drawing $\psi$ afresh for each block of six gives the stated average.
+
+For an odd prime $p$, our computational basis is $b=\infty$ and our
+finite bases have coordinates
+\begin{equation}
+ e_{a,j}(x)=p^{-1/2}\omega^{a x^2+jx},
+ \qquad a,j,x\in\F_p,\quad \omega=\exp(2\pi i/p).
+ \label{eq:basis}
+\end{equation}
+Let $\chi$ be the Legendre symbol, $a\ne0$,
+$T_a=\{\infty,0,a\}$ and $(p)_k=p(p+1)\cdots(p+k-1)$. We obtain
+\begin{equation}
+ \boxed{\displaystyle
+ \E Q_{T_a}=\frac{8}{(p)_6}
+ \left[p^3+12p^2+43p+32+
+ \begin{cases}
+ 2\chi(2a)/\sqrt{p},& p\equiv1\pmod4,\\
+ 0,&p\equiv3\pmod4.
+ \end{cases}\right].}
+ \label{eq:main}
+\end{equation}
+Thus at every prime $p\equiv1\pmod4$ the Haar distributions of the
+summed order-two R\'enyi entropies of square and nonsquare slopes differ.
+Their means coincide by unitary invariance of each basis marginal.
+Equation~\eqref{eq:main} distinguishes the distributions through the
+exponential of the entropy sum. Its minimum is a separate extremal question.
+Serino \emph{et al.} reported inconclusive numerical results for
+R\'enyi orders 2 and $1/2$ in their five-dimensional study
+\cite[footnote 14]{serino}.
+
+\section{Haar integral for arbitrary MUB triples}
+Choose a ray from each of three mutually unbiased bases. Write their
+projectors as $P_1,P_2,P_3$, their Gram matrix as $G$, their Born
+probabilities as $u_1,u_2,u_3$, and put
+$s=1/d$, $B=\tr(P_1P_2P_3)$, $t=\Rea B$.
+For nonnegative integers $k_i$ with $k=\sum_i k_i$,
+\begin{equation}
+ \E\prod_i u_i^{k_i}
+ =\frac{\prod_i k_i!}{(d)_k}\,
+ [z_1^{k_1}z_2^{k_2}z_3^{k_3}]
+ \frac1{\det(I-G\,\mathrm{diag}(z_1,z_2,z_3))}.
+ \label{eq:coefficient}
+\end{equation}
+Indeed, for a standard complex Gaussian $g$, the Gaussian integral of
+$\exp(\sum_i z_i g^\dagger P_i g)$ is the reciprocal determinant for
+$z_i$ near zero. In $g=\|g\|\psi$, the radius is independent of $\psi$
+and $\E\|g\|^{2k}=(d)_k$. Comparing Taylor coefficients proves
+\eqref{eq:coefficient}.
+
+With $e_i$ the elementary symmetric polynomials in the three $z_i$,
+the determinant is $1-e_1+(1-s)e_2-(1-3s+2t)e_3$.
+Expanding its reciprocal at $(0,0,0)$ gives
+\begin{equation}
+ [z_1^2z_2^2z_3^2]\det(I-G\,\mathrm{diag}(z_i))^{-1}
+ =1+12s+27s^2+6s^3+(16+24s)t+4t^2 .
+ \label{eq:poly}
+\end{equation}
+The script \texttt{check\_moments.py} independently recovers all
+coefficients by grouping the $6!$ permutations in the Gaussian
+moment formula by their directed cycles.
+Summing over the $d^3$ outcome triples gives $\sum t=d$, since each
+basis resolves the identity. Therefore, for \emph{any} three MUBs,
+\begin{equation}
+ \E Q_T=\frac{8}{(d)_6}
+ \left(d^3+12d^2+43d+30+4K_T\right),\qquad
+ K_T=\sum_{j,k,l}\bigl[\Rea\tr(P_{1j}P_{2k}P_{3l})\bigr]^2 .
+ \label{eq:arbitrary}
+\end{equation}
+
+\section{The finite-field sum}
+For the three outcomes $x,j,k$ in the respective bases $\infty,0,a$,
+completion of the square gives
+\begin{equation}
+ B_{xjk}
+ =p^{-2}\sum_{u\in\F_p}\omega^{a u^2+(k-j+2ax)u}
+ =p^{-3/2}\epsilon_p\chi(a)
+    \omega^{-(k-j+2ax)^2/(4a)},\qquad
+ \epsilon_p=\begin{cases}1,&p\equiv1\pmod4,\\ i,&p\equiv3\pmod4.\end{cases}
+ \label{eq:gauss}
+\end{equation}
+The second equality uses the quadratic Gauss sum for the positive
+exponential convention in \eqref{eq:basis}. Every value of
+$k-j+2ax$ occurs $p^2$ times. Consequently
+\[
+ \sum_{xjk}|B_{xjk}|^2=1,\qquad
+ \sum_{xjk}B_{xjk}^2
+ =\frac{\epsilon_p^3\chi(-2a)}{\sqrt p}.
+\]
+Using $(\Rea B)^2=(|B|^2+\Rea B^2)/2$ now gives
+$K_{T_a}=(1+\chi(2a)/\sqrt p)/2$ when $p\equiv1\pmod4$ and
+$K_{T_a}=1/2$ when $p\equiv3\pmod4$. Substitution into
+\eqref{eq:arbitrary} proves \eqref{eq:main}.
+
+\section{Opposite collision skewness in dimension five}
+For $p=5$ set $S_T=\sum_{b\in T}C_b$. In the basis labels of
+Serino \emph{et al.} \cite{serino}, $ABC$ is $T_1$ and its
+complement $DEF$ consists of slopes $2,3,4$.
+The latter triple is equivalent to $T_2$. Multiplication of each
+coordinate by $\omega^{c x^2}$ shifts all finite slopes by $c$.
+The discrete Fourier transform exchanges $0$ with $\infty$ and sends
+$a\ne0$ to $-1/(4a)$, as follows from \eqref{eq:gauss}.
+Shift by $-2$, Fourier transform, then shift by $-1$ to send
+$\{2,3,4\}$ to $\{\infty,0,2\}$. These representatives exhaust
+the two classes in dimension five \cite{brierley}.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+quantity & $T_1$ ($ABC$) & $T_2$ (equivalent to $DEF$)\\
+\midrule
+$\E Q_T$ & $8/225-1/(9450\sqrt5)$ & $8/225+1/(9450\sqrt5)$\\
+$\E S_T$ & $1$ & $1$\\
+$\Var S_T$ & $1/70$ & $1/70$\\
+$\E(S_T-1)^3$ & $-1/(1575\sqrt5)$ & $1/(1575\sqrt5)$\\
+standardized skewness & $-2\sqrt{14}/45$ & $2\sqrt{14}/45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To see the reflection underlying the table, the traceless diagonal
+operators of each basis form a $(d-1)$-dimensional subspace of
+traceless Hermitian operators. Mutual unbiasedness makes these
+subspaces orthogonal in the Hilbert--Schmidt inner product. For a
+complete set of $d+1$ MUBs they span that space by dimension.
+For a pure state $\rho$, projecting $\rho-I/d$ on these subspaces
+therefore gives $\sum_b(C_b-1/d)=\tr(\rho-I/d)^2=1-1/d$.
+Hence $\sum_b C_b=2$. For a triple in dimension five and its
+complement this reads $S_{T^c}=2-S_T$ pointwise. This identity
+and the unitary equivalence above imply that the \emph{laws} of
+$S_{T_1}$ and $S_{T_2}$ reflect about one. All even central moments agree.
+
+The one-basis Haar probabilities follow the
+$\mathrm{Dirichlet}(1,\ldots,1)$ distribution. Its moments give
+$\E C_b=2/(d+1)$ and
+$\E C_b^2=4(d+5)/[(d+1)(d+2)(d+3)]$.
+At $d=5$, $\Var C_b=1/126$.
+Every pair of distinct bases from \eqref{eq:basis} and the
+computational basis is unitarily equivalent to $\{\infty,0\}$,
+by the shifts and Fourier transform above. Thus all pair
+covariances coincide, and $\sum_b C_b=2$ implies
+$\mathrm{Cov}(C_b,C_{b'})=-\Var(C_b)/5$ for $b\ne b'$.
+This yields $\Var S_T=1/70$.
+On expanding $S_T^3$, only $6Q_T$ can differ in expectation
+between the two classes, since all other terms involve at most two
+bases. The difference of the third central moments is therefore
+$6(\E Q_{T_2}-\E Q_{T_1})$. Reflection gives their individual
+values in the table. For the summed Tsallis entropies of order two,
+$\sum_b(1-C_b)=3-S_T$, the signs of the third central moments reverse.
+
+\section{Six-copy minimality with independent outcome relabeling}
+Consider a protocol given $n$ identically prepared copies of one
+Haar-drawn state. Each copy is measured in one of the three specified
+bases, with classical processing, randomization or adaptive basis
+choices allowed. The state vector and the identity of the candidate
+triple are unknown to the tester. The tester uses the same rule for
+either triple, with no external information about outcome labels.
+We require the conditional acceptance probability to be invariant
+under independent permutations of the labels of each basis. One
+experimental realization independently shuffles the labels of the
+three bases without revealing the permutations, holds them fixed
+within a block and redraws them between blocks. Relabeling a protocol
+with calibrated labels in this way can affect its acceptance probability.
+
+Conditional on the state, the acceptance probability is a polynomial
+of total degree at most $n$ in the Born probabilities: multiply the
+respective probabilities along each possible transcript and sum its
+acceptance weights. Averaging the polynomial over the independent
+permutations produces a separately symmetric representative.
+In each alphabet the symmetric-polynomial ring over $\mathbb R$
+is generated by the power sums $\sum_j p_{bj}^r$ for $1\le r\le d$,
+with degree $r$. Grading by total degree preserves the bound $n$.
+The degree-one generator is identically one on physical data.
+Hence, for $n\le5$, each remaining monomial depends nontrivially
+on at most two bases. For the canonical triples \eqref{eq:basis},
+all one-basis and two-basis Haar averages agree by unitary
+equivalence of ordered pairs (the Fourier transform also swaps
+$\infty$ and $0$). The full Haar-averaged acceptance probability
+therefore agrees. For $p\equiv1\pmod4$ the six-copy event in
+Sec.~\ref{sec:event} distinguishes square from nonsquare slopes.
+Six is the smallest block length that produces unequal acceptance
+probabilities in this model. At $p=5$, their difference is
+$1/(4725\sqrt5)$; multiple independently drawn blocks can estimate
+that small difference. The event measures the transformed R\'enyi
+observable. Estimating Shannon entropy from samples is a different task.
+
+With calibrated labels, three copies already suffice in dimension five.
+Measure one copy in each basis and accept precisely when all three
+labels are zero. The degree-three Haar moment of the tagged outcomes is
+\begin{equation}
+ \Pr(0,0,0)=\frac{1+3/5+2\Rea B_{000}}{(5)_3}.
+\end{equation}
+The identity permutation gives the first term, the three transpositions
+give $3/5$, and the two three-cycles give $2\Rea B_{000}$.
+Equation~\eqref{eq:gauss} gives $B_{000}=+5^{-3/2}$ for $T_1$ and
+$-5^{-3/2}$ for $T_2$. The acceptance probability is therefore
+$4/(210\,5^{3/2})$ higher for $T_1$. Other operational distinctions
+use different resources. Miao \emph{et al.} demonstrated a
+five-dimensional distinction with quantum random access codes
+\cite{miao}, and Zhu studied inequivalent bases through the fidelity of
+quantum state estimation \cite{zhu}.
+
+\section{Certified series for the Shannon moment gap}\label{sec:certificate}
+Let $\delta_3$ be the third central moment of the Shannon entropy sum
+for $T_1$ minus that for $T_2$, with natural logarithms. An integrated
+series gives a numerical enclosure independent of cubature. On the
+unit cube define $a=2/(5\sqrt5)$, $V=(xy+yz+zx)/5$, $u=a xyz$,
+$P=(1-x)(1-y)(1-z)$, and $c_\pm=(\sqrt5\pm1)/4$. The Letter's
+integral, written as four fractions, is
+\begin{align}
+ \delta_3=\frac57\int_{[0,1]^3}\frac{P}{(xyz)^2}
+ \left[
+ \frac{1}{1-V-u}-\frac{1}{1-V+u}
+ +\frac{4}{1-V+c_+u}-\frac{4}{1-V+c_-u}
+ \right]\,dx\,dy\,dz . \label{eq:four}
+\end{align}
+The bracket vanishes quadratically in $u$ on approach to each coordinate
+plane. Expand the four fractions in total degree $k$ in $V,u$. At
+degree $k=m+n$, the coefficient of $u^m V^n$ is
+\begin{equation}
+ \binom{k}{n} b_m,\qquad
+ b_m=1-(-1)^m+4[(-c_+)^m-(-c_-)^m],\qquad b_0=b_1=0 .
+\end{equation}
+Because $|b_m|\le10$ and $V+u\le 39/50$, the bound below permits
+termwise integration after division by $(xyz)^2$.
+
+For each $k\ge2$ define $h_i=1/[i!(k-1-i)(k-i)]$ for
+$0\le i\le k-2$. With $*$ the discrete convolution, the integral
+truncated at total degree $K$ is
+\begin{equation}
+ D_K=\frac57\sum_{k=2}^{K}\sum_{n=0}^{k-2}
+ b_{k-n}a^{k-n}\binom{k}{n}\frac{n!}{5^n}(h*h*h)_n .
+ \label{eq:series}
+\end{equation}
+Indeed, assigning exponents $i,j,l$ with $i+j+l=n$ to $yz,zx,xy$
+gives a factor $x^{k-2-i}y^{k-2-j}z^{k-2-l}$ after cancellation
+of $(xyz)^2$. Each coordinate integral follows from
+$\int_0^1(1-x)x^q\,dx=1/[(q+1)(q+2)]$, yielding the three $h$
+factors with the multinomial coefficient.
+
+To bound the tail, put $r=39/50$. In degree $k$ the sum of absolute
+monomials containing $u^2$ is bounded by
+$10\binom{k}{2}u^2(V+u)^{k-2}$, since each monomial with $m\ge2$
+is counted $\binom{m}{2}\ge1$ times in the binomial expression.
+Using $u^2/(xyz)^2=a^2$ and $\int P=1/8$ shows that the absolute
+contribution of this degree is at most
+$\tfrac57\tfrac{10}{8}a^2\binom{k}{2}r^{k-2}$.
+The ratio of consecutive bounds beyond degree $K$ is at most
+$r(K+2)/K$. Hence for $K=218$,
+\begin{equation}
+ |\delta_3-D_K|
+ \le \frac57\frac{10}{8}a^2\binom{K+1}{2}
+       \frac{r^{K-1}}{1-r(K+2)/K}
+ <1.232\times10^{-20}\ {\rm nat}^3 .
+ \label{eq:tail}
+\end{equation}
+
+The finite coefficients used for numerical evaluation are rational
+after extracting a common $\sqrt5$. Define
+$g_m=[(ac_+)^m-(ac_-)^m]/\sqrt5$, so that $g_0=0$, $g_1=1/25$ and
+$g_m=g_{m-1}/5-g_{m-2}/125$. Then
+\begin{equation}
+ \frac{b_m a^m}{\sqrt5}=4(-1)^m g_m+
+ \begin{cases}(4/25)(4/125)^{(m-1)/2},&m\ {\rm odd},\\
+ 0,&m\ {\rm even}.\end{cases}
+\end{equation}
+The accompanying \texttt{certify\_shannon.py} computes these weights
+as exact fractions and checks every weight through $m=218$ is
+nonnegative. The remaining sums, products and divisions in
+\eqref{eq:series} have nonnegative operands. Evaluating them twice
+with 48-digit decimal arithmetic, first rounding down and then up,
+encloses $D_K$. Adjacent decimals enclose the correctly rounded
+$\sqrt5$. Adding the tail bound outwards encloses $\delta_3$.
+Conversion to cubic bits uses outward enclosures of $(\ln2)^3$.
+The resulting intervals, rounded outwards for display, are
+\begin{align}
+ 0.0080858888596141015350
+ &<\delta_3/({\rm nat}^3)<0.0080858888596141015597,\\
+ 0.02428015106786417553
+ &<\delta_3/({\rm bit}^3)<0.02428015106786417561 .
+\end{align}
+
+\begin{thebibliography}{9}
+\bibitem{serino} L. Serino, G. Chesi, B. Brecht, L. Maccone,
+C. Macchiavello, and C. Silberhorn,
+Complementarity-based complementarity: The choice of mutually unbiased
+observables shapes quantum uncertainty relations,
+\emph{Phys. Rev. Research} \textbf{7}, 033152 (2025),
+\href{https://doi.org/10.1103/v24q-sl6n}{doi:10.1103/v24q-sl6n}.
+\bibitem{brierley} S. Brierley, S. Weigert, and I. Bengtsson,
+All mutually unbiased bases in dimensions two to five,
+\emph{Quantum Inf. Comput.} \textbf{10}, 803--820 (2010),
+\href{https://arxiv.org/abs/0907.4097}{arXiv:0907.4097}.
+\bibitem{miao} R.-H. Miao, Z.-D. Liu, Y.-N. Sun, C.-X. Ning,
+C.-F. Li, and G.-C. Guo, High-dimensional multi-input quantum
+random access codes and mutually unbiased bases,
+\emph{Phys. Rev. A} \textbf{106}, 042418 (2022),
+\href{https://doi.org/10.1103/PhysRevA.106.042418}{doi:10.1103/PhysRevA.106.042418}.
+\bibitem{zhu} H. Zhu, Quantum measurements in the light of quantum
+state estimation, \emph{PRX Quantum} \textbf{3}, 030306 (2022),
+\href{https://doi.org/10.1103/PRXQuantum.3.030306}{doi:10.1103/PRXQuantum.3.030306}.
+\end{thebibliography}
+\end{document}
